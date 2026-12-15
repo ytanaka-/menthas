@@ -26,7 +26,7 @@
     "encoding-japanese": "^2.5.0",
     "express": "^4.22.1",
     "helmet": "^8.3.0",
-    "mongoose": "^8.22.1",
+    "mongoose": "^9.13.4",
     "node-fetch": "^2.7.0",
     "path": "^0.12.7",
     "pm2": "^7.1.2",
