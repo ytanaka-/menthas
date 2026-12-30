@@ -4,7 +4,7 @@
   "description": "Menthas: Curated News Reader For Hackers",
   "main": "src/backend/server.js",
   "scripts": {
-    "test": "jest",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "start": "node src/backend/server.js",
     "start-prd": "pm2-runtime start ecosystem.config.js --env production",
     "build": "vite build",
@@ -46,5 +46,11 @@
     "nock": "^13.5.6",
     "prettier": "3.2.5",
     "vite": "^6.4.2"
+  },
+  "overrides": {
+    "semver@^7": "^7.8.6",
+    "cheerio": {
+      "parse5": "^8.1.1"
+    }
   }
 }

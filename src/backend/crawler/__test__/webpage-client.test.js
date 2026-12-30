@@ -34,4 +34,46 @@ describe("unit test", () => {
     expect(result.title).toBe("canonical");
     expect(result.url).toBe("http://canonical.url");
   });
+
+  it("属性値やタイトルの文字参照と絵文字を復元できる", async () => {
+    nock(BASE_URL)
+      .get("/entities")
+      .reply(
+        200,
+        '<html><head><title>A &amp; B &#x1F600; 😀</title><meta name="description" content="&lt;tag&gt; &copy;"></head></html>',
+      );
+    const result = await webpageClient.fetch(BASE_URL + "entities");
+    expect(result.title).toBe("A & B 😀 😀");
+    expect(result.description).toBe("<tag> ©");
+  });
+
+  it("壊れたHTMLからもmetaタグを抽出できる", async () => {
+    nock(BASE_URL)
+      .get("/broken")
+      .reply(
+        200,
+        '<title>broken</title><div><p><meta property="og:site_name" content="site"><link rel="amphtml" href="http://amp.url"></span>',
+      );
+    const result = await webpageClient.fetch(BASE_URL + "broken");
+    expect(result.title).toBe("broken");
+    expect(result.host_name).toBe("site");
+    expect(result.amphtml).toBe("http://amp.url");
+  });
+
+  it("深くネストしたHTMLでも解析できる", async () => {
+    nock(BASE_URL)
+      .get("/deep")
+      .reply(200, "<title>deep</title>" + "<div>".repeat(20000));
+    const result = await webpageClient.fetch(BASE_URL + "deep");
+    expect(result.title).toBe("deep");
+  });
+
+  it("2MBを超えるレスポンスはエラーにする", async () => {
+    nock(BASE_URL)
+      .get("/large")
+      .reply(200, "<title>large</title>" + "a".repeat(1024 * 1024 * 2));
+    await expect(webpageClient.fetch(BASE_URL + "large")).rejects.toThrow(
+      "over limit",
+    );
+  });
 });

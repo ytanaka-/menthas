@@ -31,7 +31,7 @@ class WebPageClient {
   // urlからpageのmetaデータを取得
   async fetch(url) {
     const _url = new URL(url);
-    const res = await fetch(_url, { highWaterMark: maxDataSize });
+    const res = await fetch(_url, { size: maxDataSize });
     // statusCodeが200でない場合はエラーを飛ばす
     if (res.status !== 200) {
       throw new Error("URL StatusCode is not 200.");
