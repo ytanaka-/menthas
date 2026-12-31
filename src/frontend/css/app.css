@@ -31,24 +31,135 @@ ul {
 
 .header {
   width: 100%;
-  height: 58px;
-  background: #222;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  /* スクロール時に下のコンテンツがうっすら透ける、すりガラス風の背景 */
+  background: rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid #ccc;
 }
 
 .header-container {
-  max-width: 1020px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 54px;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 .logo {
-  height: 100%;
-  padding-top: 4px;
-  margin-left: 12px;
+  display: flex;
+  flex-shrink: 0;
 }
 
 .logo-img {
   width: auto;
-  height: 49px;
+  height: 44px;
+}
+
+.header-nav,
+.header-nav-list,
+.header-nav-list > li,
+.dropdown {
+  height: 100%;
+}
+
+.header-nav {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-nav-list {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.header-nav-measure {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.header-nav-measure .header-nav-list {
+  width: max-content;
+}
+
+/* 選択中の太字でもはみ出さないよう、太字の幅で測る */
+.header-nav-measure .nav-item {
+  font-weight: bold;
+}
+
+.nav-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 10px;
+  border: none;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #17181c;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  color: #184175;
+}
+
+.nav-item.is-active {
+  border-bottom-color: #222;
+  font-weight: bold;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-caret {
+  margin-left: 6px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  transform: translateY(2px);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 180px;
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+  padding: 4px 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-menu .nav-item {
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-left: 3px solid transparent;
+}
+
+.dropdown-menu .nav-item:hover {
+  background: #f4f5f6;
+}
+
+.dropdown-menu .nav-item.is-active {
+  border-left-color: #222;
 }
 
 .swipe {
@@ -73,12 +184,28 @@ ul {
 }
 
 @media screen and (max-width: 480px) {
-  .header {
+  .header-container {
     height: 50px;
+    padding: 0 8px;
+    gap: 8px;
   }
 
   .logo-img {
-    height: 42px;
+    height: 30px;
+  }
+
+  .header-nav-list {
+    gap: 0;
+  }
+
+  .header-nav .nav-item {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .header-nav .dropdown-menu .nav-item {
+    padding: 0 16px;
+    font-size: 14px;
   }
 }
 
@@ -148,86 +275,5 @@ ul {
 @media screen and (max-width: 650px) {
   .privacy-policy-wrap {
     width: 100%;
-  }
-}
-
-/** navigation */
-.navigation {
-  width: 100%;
-  border-bottom: 1px solid #ccc;
-  position: sticky;
-  position: -webkit-sticky;
-  top: 0;
-  z-index: 1000;
-  background: #fff;
-}
-
-.navigation-wrap {
-  overflow: scroll;
-  -webkit-overflow-scrolling: touch;
-  -ms-overflow-style: none;
-}
-
-.navigation-wrap::-webkit-scrollbar {
-  height: 100%;
-  display: none;
-}
-
-.navigation-container {
-  width: 100%;
-  height: 100%;
-  min-width: 950px;
-  display: flex;
-  justify-content: center;
-  -webkit-justify-content: center;
-  align-items: center;
-  -webkit-align-items: center;
-}
-
-.channel-section {
-  margin: 0 4px;
-  min-width: 50px;
-}
-
-.channel-section a {
-  display: block;
-  height: 34px;
-  padding: 0 6px;
-  text-align: center;
-  line-height: 33px;
-  text-decoration: none;
-  color: #000;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.channel-section a:hover {
-  color: #184175;
-}
-
-.channel-section .router-link-active {
-  box-sizing: border-box;
-  border-bottom: 2px solid #222;
-  font-size: 14px;
-}
-
-@media screen and (max-width: 480px) {
-  .navigation {
-    margin-top: -1px;
-    border-top: 1px solid #ccc;
-  }
-  .channel-section {
-    margin: 0 5px;
-    margin-top: 1px;
-  }
-
-  .channel-section a {
-    height: 38px;
-    line-height: 36px;
-    font-size: 14px;
-  }
-
-  .router-link-active {
-    transition: all 0.3s ease-out;
   }
 }

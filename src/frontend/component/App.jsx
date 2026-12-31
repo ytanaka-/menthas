@@ -8,7 +8,6 @@ import {
 } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Header } from "./Header";
-import { Navigation } from "./Navigation";
 import { NewsList } from "./NewsList";
 import { PrivacyPolicy } from "./PrivacyPolicy";
 import { Footer } from "./Footer";
@@ -44,7 +43,6 @@ export const App = () => {
       <BrowserRouter>
         <AppWrapper>
           <Header />
-          <Navigation />
           <Routes>
             <Route path="privacy_policy" element={<PrivacyPolicy />} />
             <Route path=":channel" element={<SwipeWrapper />} />
@@ -153,7 +151,7 @@ const AppWrapper = ({ children }) => {
         currentChannel: getChannelNameFromPath(location.pathname),
       },
     });
-  }, [location.pathname]);
+  }, [location.key]);
   const onContextMenu = (ev) => {
     if (isMaybeTouchDevice()) {
       // スマホ・タブレットの場合は長押しタップで右クリックメニューが出てしまうので無効化する
