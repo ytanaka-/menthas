@@ -1,5 +1,8 @@
 :root {
   --base-border-color: #888;
+  /* ヘッダー・本文・フッターの最大幅と、左右の余白。幅を変えるときはここだけ直す */
+  --content-width: 1060px;
+  --content-padding: 20px;
 }
 
 * {
@@ -51,9 +54,9 @@ ul {
   gap: 16px;
   height: var(--header-height);
   box-sizing: border-box;
-  max-width: 1100px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--content-padding);
 }
 
 .logo {
@@ -238,9 +241,9 @@ ul {
 }
 
 .footer-container {
-  /* 本文(1100pxから左右20pxの余白を引いた幅)に揃える */
-  width: calc(100% - 40px);
-  max-width: 1060px;
+  /* 本文(最大幅から左右の余白を引いた幅)に揃える */
+  width: calc(100% - var(--content-padding) * 2);
+  max-width: calc(var(--content-width) - var(--content-padding) * 2);
   margin: 0 auto;
   padding: 20px 0;
   border-top: 1px solid #ccc;

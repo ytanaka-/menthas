@@ -1,6 +1,6 @@
 :root {
   --base-padding: 26px;
-  --list-width: min(100vw, 1100px);
+  --list-width: min(100vw, var(--content-width));
   --top-main-image-height: calc(var(--list-width) * 0.2);
   --top-sub-image-height: calc(var(--list-width) * 0.114);
   --news-border-color: #bbb;
@@ -41,7 +41,7 @@ a {
 
 .news-container {
   margin: auto;
-  padding: 0 20px;
+  padding: 0 var(--content-padding);
 }
 
 .top-container-wrap {
