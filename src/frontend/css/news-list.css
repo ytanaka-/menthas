@@ -2,7 +2,6 @@
   max-width: min(100vw, var(--content-width));
   min-height: 100vh;
   margin: 0 auto;
-  padding-top: 20px;
 }
 
 .news-list__inner {
@@ -33,10 +32,6 @@
 }
 
 @media screen and (max-width: 480px) {
-  .news-list {
-    padding-top: 12px;
-  }
-
   .news-list__inner {
     padding: 0 16px;
   }

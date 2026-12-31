@@ -3,6 +3,12 @@
   display: flex;
 }
 
+/* ヘッダーの下の線と、列の間の縦線がつながらないよう、余白を空ける */
+.curated-news__primary,
+.curated-news__secondary {
+  margin-top: var(--news-gap);
+}
+
 /* 左右の列の比率は5.6:4.4。中身の幅に引っ張られないようにmin-widthを0にする */
 .curated-news__primary {
   flex: 56 1 0;
@@ -33,7 +39,12 @@
     padding: 0;
   }
 
+  .curated-news__primary {
+    margin-top: 12px;
+  }
+
   .curated-news__secondary {
+    margin-top: 0;
     border-left: none;
   }
 }

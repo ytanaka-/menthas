@@ -28,16 +28,18 @@
   background: none;
   font-family: inherit;
   font-size: 14px;
-  color: var(--color-text);
+  /* 選択していない項目はグレーにして、選択中との濃さで区別する */
+  color: #80868f;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .channel-nav__item:hover {
-  color: #184175;
+  color: var(--color-text);
 }
 
 .channel-nav__item--active {
+  color: var(--color-text);
   font-weight: bold;
 }
 
@@ -68,14 +70,17 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
+/* 「その他」の中の項目は、グレーにしない */
 .channel-nav__item--menu {
   height: 40px;
   padding: 0 16px;
   border: none;
   border-left: 3px solid transparent;
+  color: var(--color-text);
 }
 
 .channel-nav__item--menu:hover {
+  color: #184175;
   background: var(--color-hover-bg);
 }
 
