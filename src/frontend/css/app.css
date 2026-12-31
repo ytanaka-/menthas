@@ -30,7 +30,7 @@ ul {
 }
 
 .header {
-  --header-height: 60px;
+  --header-height: 62px;
   --header-compact-height: 36px;
   width: 100%;
   position: sticky;
@@ -42,7 +42,7 @@ ul {
   background: rgba(255, 255, 255, 0.72);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #ccc;
 }
 
 .header-container {

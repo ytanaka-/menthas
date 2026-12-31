@@ -36,7 +36,7 @@ a {
   max-width: var(--list-width);
   min-height: 100vh;
   margin: 0 auto;
-  padding-top: 20px;
+  padding-top: var(--base-padding);
 }
 
 .news-container {
@@ -252,7 +252,7 @@ a {
   .text-box {
     .title {
       -webkit-line-clamp: 2;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       line-height: 1.4;
       font-size: 15px;
     }
