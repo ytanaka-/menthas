@@ -73,24 +73,53 @@ a {
   line-height: 1.5;
 }
 
+/* 配信元の名前に続けて、カテゴリなどを小さなラベルで並べる */
 .meta-info {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.meta-source {
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
-  .meta-info-text {
-    font-size: 11px;
-    line-height: 1.4;
-    color: #555;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.meta-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  vertical-align: -3px;
+}
+
+.meta-chip {
+  flex-shrink: 0;
+  padding: 0 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #4b5563;
+  background: #f0f2f4;
+  &.is-influential {
+    color: #a35c0c;
+    background: #fdf0dc;
   }
-  .highly-influential {
-    font-size: 11px;
-    line-height: 1.4;
-    color: #dd913f;
-  }
-  .new {
-    font-size: 11px;
-    color: #ed0b0b;
+}
+
+.meta-time {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: #80868f;
+  &.is-new {
+    color: #c9302c;
   }
 }
 
@@ -133,7 +162,7 @@ a {
     .thumbnail-box {
       margin-top: 2px;
     }
-    & img {
+    .thumbnail-box img {
       display: block;
       object-fit: cover;
       width: 100%;
@@ -169,6 +198,7 @@ a {
 
 .top-sub-container {
   width: calc(100% * 1 / 2);
+  min-width: 0;
   padding-right: var(--base-padding);
   padding-top: var(--base-padding);
   .thumbnail-box {
@@ -190,6 +220,8 @@ a {
     font-size: 15px;
   }
   .meta-info {
+    flex-wrap: nowrap;
+    overflow: hidden;
     margin-bottom: 0px;
   }
 }
@@ -348,7 +380,7 @@ a {
       .thumbnail-box {
         margin-top: 0;
       }
-      & img {
+      .thumbnail-box img {
         height: auto;
         aspect-ratio: 1.91;
       }
@@ -412,7 +444,8 @@ a {
       font-weight: 600;
     }
     .text-box .meta-info {
-      -webkit-line-clamp: 1;
+      flex-wrap: nowrap;
+      overflow: hidden;
       margin: 0;
     }
   }

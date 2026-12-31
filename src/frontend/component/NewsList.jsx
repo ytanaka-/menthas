@@ -168,7 +168,10 @@ const LatestItem = ({ page, onLoadError }) => {
         />
         <span className="latest-title">{page.title}</span>
         <span className="latest-desc">{page.description}</span>
-        <span className="latest-source">{page.host_name}</span>
+        <span className="latest-source">
+          <SourceIcon />
+          {page.host_name}
+        </span>
       </a>
     </li>
   );
@@ -186,27 +189,33 @@ const Thumbnail = ({ page, onLoadError, lazy = false }) => {
   );
 };
 
+// 配信元を示す地球のアイコン
+const SourceIcon = () => {
+  return <img className="meta-icon" src="/images/site-icon.svg" alt="" />;
+};
+
 const MetaInfo = ({ page, isDescription = true }) => {
   return (
     <div className="text-box">
       <div className="title">{page.title}</div>
       <div className="meta-info">
-        <div className="meta-info-text">
-          from: {page.host_name}, {page.categoriesStr}
-          {page.isInfluential && (
-            <span>
-              ,{" "}
-              <span className="highly-influential">
-                Highly Influential News
-              </span>
-            </span>
-          )}
-          {page.isNew && (
-            <span>
-              , <span className="new">New!</span>
-            </span>
-          )}
-        </div>
+        <span className="meta-source">
+          <SourceIcon />
+          {page.host_name}
+        </span>
+        {page.categoriesStr && (
+          <span className="meta-chip">{page.categoriesStr}</span>
+        )}
+        {page.isInfluential && (
+          <span className="meta-chip is-influential">Highly Influential</span>
+        )}
+        {/* 新着(3時間以内)は、ラベルを足さずに時間の色で示す */}
+        <time
+          className={page.isNew ? "meta-time is-new" : "meta-time"}
+          dateTime={page.curated_at}
+        >
+          {formatElapsed(page.curated_at)}
+        </time>
       </div>
       {isDescription && (
         <div className="description">
@@ -235,7 +244,7 @@ function arrangeNews({ curated, latest }) {
   [...curated, ...latest].forEach((page) => {
     const curatedTime = dayjs(page.curated_at);
     const diff = now.diff(curatedTime, "hours");
-    if (diff < 8) {
+    if (diff < 3) {
       page.isNew = true;
     }
     const scores = page.scores;
