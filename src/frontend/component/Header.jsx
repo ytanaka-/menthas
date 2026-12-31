@@ -12,11 +12,16 @@ import logo from "../image/menthas-logo.svg";
 export const Header = () => {
   const headerRef = useRef();
   const isCompact = useIsCompact(headerRef);
+  const isAnimated = useIsUserActive();
+  const className = [
+    "header",
+    isCompact && "is-compact",
+    isAnimated && "is-animated",
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <header
-      className={isCompact ? "header is-compact" : "header"}
-      ref={headerRef}
-    >
+    <header className={className} ref={headerRef}>
       <div className="header-container">
         <a className="logo" href="/">
           <img className="logo-img" src={logo} alt="Menthas" />
@@ -30,7 +35,8 @@ export const Header = () => {
 // ヘッダーが上に張り付いたらtrueを返す
 const useIsCompact = (headerRef) => {
   const [isCompact, setIsCompact] = useState(false);
-  useEffect(() => {
+  // 再読み込みでスクロール途中から表示するときに備えて、最初の描画の前に判定する
+  useLayoutEffect(() => {
     const update = () => {
       // stickyのtop（負の値）の分だけスクロールすると張り付く。
       // 値はapp.cssの高さの指定で決まる
@@ -42,6 +48,26 @@ const useIsCompact = (headerRef) => {
     return () => window.removeEventListener("scroll", update);
   }, []);
   return isCompact;
+};
+
+// ユーザーが操作を始めたらtrueを返す。それまではヘッダーの切り替えに動きを付けない
+// （再読み込みでスクロール位置が戻るときに、ロゴが消えていく様子を見せないため）
+const useIsUserActive = () => {
+  const [isActive, setIsActive] = useState(false);
+  useEffect(() => {
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const stop = () =>
+      events.forEach((name) => window.removeEventListener(name, activate));
+    const activate = () => {
+      setIsActive(true);
+      stop();
+    };
+    events.forEach((name) =>
+      window.addEventListener(name, activate, { passive: true }),
+    );
+    return stop;
+  }, []);
+  return isActive;
 };
 
 const HeaderNav = () => {

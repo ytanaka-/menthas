@@ -3,7 +3,7 @@
   --list-width: min(100vw, 1100px);
   --top-main-image-height: calc(var(--list-width) * 0.2);
   --top-sub-image-height: calc(var(--list-width) * 0.114);
-  --news-border-color: #ccc;
+  --news-border-color: #bbb;
 }
 
 a {

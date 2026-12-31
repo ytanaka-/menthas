@@ -30,7 +30,7 @@ ul {
 }
 
 .header {
-  --header-height: 62px;
+  --header-height: 64px;
   --header-compact-height: 36px;
   width: 100%;
   position: sticky;
@@ -42,7 +42,7 @@ ul {
   background: rgba(255, 255, 255, 0.72);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid #bbb;
 }
 
 .header-container {
@@ -59,9 +59,17 @@ ul {
 .logo {
   display: flex;
   flex-shrink: 0;
+}
+
+/* 動きはユーザーが操作を始めてから付ける（Header.jsxのis-animated） */
+.header.is-animated .logo {
   transition:
     opacity 0.2s,
     visibility 0.2s;
+}
+
+.header.is-animated .header-nav {
+  transition: height 0.2s;
 }
 
 .logo-img {
@@ -80,7 +88,6 @@ ul {
   flex: 1;
   min-width: 0;
   align-self: flex-end;
-  transition: height 0.2s;
 }
 
 .header.is-compact .logo {
