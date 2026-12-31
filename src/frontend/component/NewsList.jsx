@@ -101,6 +101,12 @@ export const NewsList = ({ category, isActive }) => {
                     return (
                       <div className="top-section-container" key={page._id}>
                         <NewsLink page={page}>
+                          {/* スマホだけで表示する。PCでは読み込まないようlazyにする */}
+                          <Thumbnail
+                            page={page}
+                            onLoadError={imageLoadError}
+                            lazy
+                          />
                           <MetaInfo page={page} />
                         </NewsLink>
                       </div>
@@ -168,10 +174,14 @@ const LatestItem = ({ page, onLoadError }) => {
   );
 };
 
-const Thumbnail = ({ page, onLoadError }) => {
+const Thumbnail = ({ page, onLoadError, lazy = false }) => {
   return (
     <div className="thumbnail-box">
-      <img src={page.thumbnail} onError={onLoadError} />
+      <img
+        loading={lazy ? "lazy" : undefined}
+        src={page.thumbnail}
+        onError={onLoadError}
+      />
     </div>
   );
 };

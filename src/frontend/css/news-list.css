@@ -1,5 +1,5 @@
 :root {
-  --base-padding: 24px;
+  --base-padding: 26px;
   --list-width: min(100vw, 1100px);
   --top-main-image-height: calc(var(--list-width) * 0.2);
   --top-sub-image-height: calc(var(--list-width) * 0.114);
@@ -213,6 +213,10 @@ a {
     padding-bottom: 0;
     border-bottom: none;
   }
+  /* 右の列には画像を出さない（スマホでは出す） */
+  .thumbnail-box {
+    display: none;
+  }
   .text-box {
     .title {
       -webkit-line-clamp: 2;
@@ -266,7 +270,7 @@ a {
   align-content: center;
   gap: 6px 10px;
   box-sizing: border-box;
-  min-height: 68px;
+  min-height: 70px;
   padding: 7px 6px;
   border-top: 1px solid var(--news-border-color);
 }
@@ -355,46 +359,66 @@ a {
     }
   }
 
-  /* 2・3件目: 横に2つ並べる */
+  /* 2件目以降: 新着ニュースと同じく、左にサムネを置いた行にする。説明文は省く */
   .top-sub-container-wrap {
+    display: block;
     width: 100%;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--news-border-color);
-  }
-
-  .top-sub-container {
-    flex: 1;
-    min-width: 0;
     padding: 0;
-    .thumbnail-box img {
-      height: auto;
-      aspect-ratio: 1.91;
-    }
-    .text-box .title {
-      -webkit-line-clamp: 3;
-      font-size: 14px;
-    }
   }
 
-  /* 4件目以降: 説明文を省いてタイトルの一覧にする */
   .top-section-container-wrap {
     border-left: none;
   }
 
+  .top-sub-container,
   .top-section-container,
   .top-section-container:first-child,
   .top-section-container:last-child {
-    padding: 10px 0;
+    width: 100%;
+    padding: 7px 0;
   }
 
+  .top-sub-container {
+    border-bottom: 1px solid var(--news-border-color);
+  }
+
+  .top-sub-container,
   .top-section-container {
-    .text-box .description {
-      display: none;
+    .news-link-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+    }
+    .thumbnail-box {
+      display: block;
+      flex: 0 0 60px;
+    }
+    .thumbnail-box img {
+      display: block;
+      object-fit: cover;
+      width: 60px;
+      height: 40px;
+      clip-path: none;
+    }
+    .text-box {
+      flex: 1;
+      min-width: 0;
+    }
+    .text-box .title {
+      -webkit-line-clamp: 2;
+      margin: 0 0 3px;
+      font-size: 14px;
+      font-weight: 600;
     }
     .text-box .meta-info {
-      margin-bottom: 0;
+      -webkit-line-clamp: 1;
+      margin: 0;
     }
+  }
+
+  .top-section-container .text-box .description {
+    display: none;
   }
 
   .latest-section {
