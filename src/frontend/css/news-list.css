@@ -419,7 +419,7 @@ a {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-height: 50px;
+      min-height: 70px;
     }
     .thumbnail-box {
       display: block;
@@ -466,7 +466,7 @@ a {
   .latest-row {
     grid-template-columns: 60px auto minmax(0, 1fr);
     gap: 3px 10px;
-    min-height: 64px;
+    min-height: 70px;
     padding: 7px 0;
   }
 
