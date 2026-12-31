@@ -38,7 +38,6 @@
 }
 
 .channel-nav__item--active {
-  border-bottom-color: var(--color-accent);
   font-weight: bold;
 }
 
