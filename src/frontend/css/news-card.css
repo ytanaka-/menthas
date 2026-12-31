@@ -59,21 +59,6 @@
   color: #4b5563;
 }
 
-.news-card__chip {
-  flex-shrink: 0;
-  padding: 0 7px;
-  border-radius: 999px;
-  white-space: nowrap;
-  font-size: 10px;
-  color: #4b5563;
-  background: #f0f2f4;
-}
-
-.news-card__chip--influential {
-  color: #a35c0c;
-  background: #fdf0dc;
-}
-
 .news-card__time {
   flex-shrink: 0;
   white-space: nowrap;

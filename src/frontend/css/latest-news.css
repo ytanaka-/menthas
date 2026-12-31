@@ -13,10 +13,10 @@
   border-bottom: 1px solid var(--color-divider);
 }
 
-/* 時刻・サムネ・(タイトル/説明文)・配信元の順に並べる */
+/* 時刻・サムネ・(タイトル/説明文)・(配信元/ラベル)の順に並べる */
 .latest-news__row {
   display: grid;
-  grid-template-columns: 56px 60px minmax(0, 1fr) 160px;
+  grid-template-columns: 56px 60px minmax(0, 1fr) 180px;
   align-items: center;
   align-content: center;
   gap: 6px 10px;
@@ -69,15 +69,27 @@
   color: #555;
 }
 
-.latest-news__source {
+/* 配信元を1行目にして、ラベルをその下に並べる */
+.latest-news__meta {
   grid-column: 4;
   grid-row: 1 / span 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.latest-news__source {
+  flex-basis: 100%;
+  min-width: 0;
   font-size: 11px;
   color: #888;
   text-align: right;
 }
 
-/* サムネの右に、タイトル(2行まで)と「何分前・配信元」を置く */
+/* サムネの右に、タイトル(2行まで)と「何分前・配信元・ラベル」を置く */
 @media screen and (max-width: 480px) {
   .latest-news {
     margin-top: 20px;
@@ -117,8 +129,15 @@
     grid-row: 2;
   }
 
-  .latest-news__source {
+  /* ラベルは配信元の横に置き、入りきらなければ折り返す */
+  .latest-news__meta {
     grid-column: 3;
     grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .latest-news__source {
+    flex-basis: auto;
+    max-width: 100%;
   }
 }

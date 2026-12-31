@@ -1,3 +1,4 @@
+import { Chips } from "./Chips";
 import { SourceIcon } from "./SourceIcon";
 import { formatElapsed } from "../lib/news";
 import "../css/news-card.css";
@@ -44,14 +45,7 @@ const Meta = ({ page }) => {
         <SourceIcon />
         {page.host_name}
       </span>
-      {page.categoriesStr && (
-        <span className="news-card__chip">{page.categoriesStr}</span>
-      )}
-      {page.isInfluential && (
-        <span className="news-card__chip news-card__chip--influential">
-          Highly Influential
-        </span>
-      )}
+      <Chips page={page} />
       {/* 新着(3時間以内)は、ラベルを足さずに時間の色で示す */}
       <time
         className={

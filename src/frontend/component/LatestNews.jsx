@@ -1,3 +1,4 @@
+import { Chips } from "./Chips";
 import { SourceIcon } from "./SourceIcon";
 import { formatElapsed } from "../lib/news";
 import "../css/latest-news.css";
@@ -39,9 +40,12 @@ const LatestItem = ({ page }) => {
         />
         <span className="latest-news__title">{page.title}</span>
         <span className="latest-news__description">{page.description}</span>
-        <span className="latest-news__source">
-          <SourceIcon />
-          {page.host_name}
+        <span className="latest-news__meta">
+          <span className="latest-news__source">
+            <SourceIcon />
+            {page.host_name}
+          </span>
+          <Chips page={page} />
         </span>
       </a>
     </li>
