@@ -12,7 +12,8 @@
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   border-top: 2px solid var(--color-accent);
-  border-bottom: 1px solid var(--color-divider);
+  /* 下線は張り付いた後だけ見せる。高さが変わらないよう、透明の線を置いておく */
+  border-bottom: 1px solid transparent;
 }
 
 .header__inner {
@@ -37,6 +38,10 @@
 }
 
 /* 張り付いた後はロゴを消して、ナビゲーションだけを低くして残す */
+.header--compact {
+  border-bottom-color: var(--color-divider);
+}
+
 .header--compact .header__logo {
   opacity: 0;
   visibility: hidden;

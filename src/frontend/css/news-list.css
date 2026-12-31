@@ -2,7 +2,7 @@
   max-width: min(100vw, var(--content-width));
   min-height: 100vh;
   margin: 0 auto;
-  padding-top: var(--news-gap);
+  padding-top: 20px;
 }
 
 .news-list__inner {
