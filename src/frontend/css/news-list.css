@@ -1,8 +1,8 @@
 :root {
   --base-padding: 24px;
   --list-width: min(100vw, 1100px);
-  --top-main-image-height: calc(var(--list-width) * 0.209);
-  --top-sub-image-height: calc(var(--list-width) * 0.12);
+  --top-main-image-height: calc(var(--list-width) * 0.2);
+  --top-sub-image-height: calc(var(--list-width) * 0.114);
   --news-border-color: #ccc;
 }
 
@@ -48,9 +48,9 @@ a {
   display: flex;
 }
 
-/* 左右の列の比率は5.5:4.5。中身の幅に引っ張られないようにmin-widthを0にする */
+/* 左右の列の比率は5.4:4.6。中身の幅に引っ張られないようにmin-widthを0にする */
 .top-left-container {
-  flex: 55 1 0;
+  flex: 54 1 0;
   min-width: 0;
 }
 
@@ -195,7 +195,7 @@ a {
 }
 
 .top-section-container-wrap {
-  flex: 45 1 0;
+  flex: 46 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
