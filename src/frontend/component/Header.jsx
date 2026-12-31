@@ -8,22 +8,33 @@ import {
 import { Link } from "react-router-dom";
 import { MenthasContext } from "./App";
 import logo from "../image/menthas-logo-v2.svg";
-import symbol from "../image/menthas-symbol-v2.svg";
+
+// ヘッダーの高さと、スクロール後に残る高さの差（app.cssと合わせる）
+const COMPACT_SCROLL_Y = 16;
 
 export const Header = () => {
+  const isCompact = useIsCompact();
   return (
-    <header className="header">
+    <header className={isCompact ? "header is-compact" : "header"}>
       <div className="header-container">
         <a className="logo" href="/">
-          <picture>
-            <source media="(max-width: 640px)" srcSet={symbol} />
-            <img className="logo-img" src={logo} alt="Menthas" />
-          </picture>
+          <img className="logo-img" src={logo} alt="Menthas" />
         </a>
         <HeaderNav />
       </div>
     </header>
   );
+};
+
+const useIsCompact = () => {
+  const [isCompact, setIsCompact] = useState(false);
+  useEffect(() => {
+    const update = () => setIsCompact(window.scrollY >= COMPACT_SCROLL_Y);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return isCompact;
 };
 
 const HeaderNav = () => {

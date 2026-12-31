@@ -30,9 +30,13 @@ ul {
 }
 
 .header {
+  --header-height: 56px;
+  --header-compact-height: 38px;
   width: 100%;
   position: sticky;
-  top: 0;
+  /* 差分だけ画面外に出して、スクロール後は下の38pxだけを残す。
+     要素の高さ自体は変えないので、本文はずれない */
+  top: calc(var(--header-compact-height) - var(--header-height));
   z-index: 1000;
   /* スクロール時に下のコンテンツがうっすら透ける、すりガラス風の背景 */
   background: rgba(255, 255, 255, 0.75);
@@ -45,7 +49,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 54px;
+  height: var(--header-height);
   max-width: 1000px;
   margin: 0 auto;
   padding: 0 20px;
@@ -54,6 +58,9 @@ ul {
 .logo {
   display: flex;
   flex-shrink: 0;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
 }
 
 .logo-img {
@@ -71,6 +78,17 @@ ul {
 .header-nav {
   flex: 1;
   min-width: 0;
+  align-self: flex-end;
+  transition: height 0.2s;
+}
+
+.header.is-compact .logo {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.header.is-compact .header-nav {
+  height: var(--header-compact-height);
 }
 
 .header-nav-list {
@@ -183,15 +201,14 @@ ul {
   display: none;
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 640px) {
   .header-container {
-    height: 50px;
-    padding: 0 8px;
     gap: 8px;
+    padding: 0 8px;
   }
 
   .logo-img {
-    height: 30px;
+    height: 34px;
   }
 
   .header-nav-list {
@@ -199,13 +216,11 @@ ul {
   }
 
   .header-nav .nav-item {
-    padding: 0 6px;
-    font-size: 12px;
+    padding: 0 8px;
   }
 
   .header-nav .dropdown-menu .nav-item {
     padding: 0 16px;
-    font-size: 14px;
   }
 }
 
