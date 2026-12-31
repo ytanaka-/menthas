@@ -7,7 +7,7 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 import { MenthasContext } from "./App";
-import logo from "../image/menthas-logo-v2.svg";
+import logo from "../image/menthas-logo.svg";
 
 // ヘッダーの高さと、スクロール後に残る高さの差（app.cssと合わせる）
 const COMPACT_SCROLL_Y = 16;

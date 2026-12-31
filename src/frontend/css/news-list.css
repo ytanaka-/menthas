@@ -1,10 +1,9 @@
 :root {
-  --base-padding: 28px;
+  --base-padding: 24px;
   --list-width: min(100vw, 1100px);
-  --top-main-width: calc(var(--list-width) * 5.4 / 10);
-  --top-sub-width: calc(var(--list-width) * 4.6 / 10);
-  --top-main-image-height: calc(var(--top-main-width) * 4 / 10);
-  --top-sub-image-height: calc(var(--top-sub-width) * 3.1 / 10);
+  --top-main-image-height: calc(var(--list-width) * 0.209);
+  --top-sub-image-height: calc(var(--list-width) * 0.12);
+  --news-border-color: #ccc;
 }
 
 a {
@@ -49,12 +48,18 @@ a {
   display: flex;
 }
 
+/* 左右の列の比率は5.5:4.5。中身の幅に引っ張られないようにmin-widthを0にする */
+.top-left-container {
+  flex: 55 1 0;
+  min-width: 0;
+}
+
 .top-main-container {
-  width: var(--top-main-width);
+  width: 100%;
 }
 
 .top-sub-container-wrap {
-  width: var(--top-main-width);
+  width: 100%;
   display: flex;
   box-sizing: border-box;
   padding-right: 2px;
@@ -123,12 +128,13 @@ a {
   flex-direction: column;
   padding-right: var(--base-padding);
   padding-bottom: var(--base-padding);
-  border-bottom: 1px solid var(--base-border-color);
+  border-bottom: 1px solid var(--news-border-color);
   .news-link-box {
     .thumbnail-box {
       margin-top: 2px;
     }
     & img {
+      display: block;
       object-fit: cover;
       width: 100%;
       height: var(--top-main-image-height);
@@ -137,8 +143,10 @@ a {
     }
     .text-box {
       .title {
+        -webkit-line-clamp: 2;
         margin-top: 8px;
-        margin-bottom: 8px;
+        margin-bottom: 4px;
+        line-height: 1.4;
         font-size: 19px;
       }
     }
@@ -165,6 +173,7 @@ a {
   padding-top: var(--base-padding);
   .thumbnail-box {
     & img {
+      display: block;
       object-fit: cover;
       width: 100%;
       height: var(--top-sub-image-height);
@@ -173,46 +182,54 @@ a {
     }
   }
   .title {
-    margin-top: 4px;
-    margin-bottom: 5px;
+    margin-top: 6px;
+    margin-bottom: 4px;
     -webkit-line-clamp: 2;
-    font-size: 17px;
+    line-height: 1.4;
+    font-size: 15px;
   }
   .meta-info {
-    margin: 2px 0px;
-  }
-  .text-box {
-    min-height: 85px;
+    margin-bottom: 0px;
   }
 }
 
 .top-section-container-wrap {
-  width: var(--top-sub-width);
-  border-left: 1px solid var(--base-border-color);
+  flex: 45 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--news-border-color);
 }
 
 .top-section-container {
-  padding-left: var(--base-padding);
-  margin-bottom: 15px;
-  border-bottom: 1px solid var(--base-border-color);
-  .text-box {
-    min-height: 130px;
-    .description {
-      -webkit-line-clamp: 2;
-    }
+  flex: 1;
+  padding: 10px 0 10px var(--base-padding);
+  border-bottom: 1px solid var(--news-border-color);
+  &:first-child {
+    padding-top: 0;
   }
   &:last-child {
+    padding-bottom: 0;
     border-bottom: none;
   }
   .text-box {
-    margin-bottom: 18px;
+    .title {
+      -webkit-line-clamp: 2;
+      margin-bottom: 4px;
+      line-height: 1.4;
+      font-size: 15px;
+    }
+    .meta-info {
+      margin-bottom: 4px;
+    }
+    .description {
+      -webkit-line-clamp: 2;
+    }
   }
 }
 
 .text-box {
   width: 100%;
-  min-height: 100px;
-  margin-bottom: 16px;
   .title {
     margin-bottom: 8px;
     font-size: 17px;
@@ -238,7 +255,7 @@ a {
 }
 
 .latest-list {
-  border-bottom: 1px solid var(--base-border-color);
+  border-bottom: 1px solid var(--news-border-color);
 }
 
 /* 時刻・サムネ・(タイトル/説明文)・配信元の順に並べる */
@@ -251,7 +268,7 @@ a {
   box-sizing: border-box;
   min-height: 68px;
   padding: 7px 6px;
-  border-top: 1px solid var(--base-border-color);
+  border-top: 1px solid var(--news-border-color);
 }
 
 .latest-row:hover {
@@ -333,7 +350,7 @@ a {
     width: 100%;
     padding-top: 16px;
     padding-right: 0px;
-    border-top: 1px solid var(--base-border-color);
+    border-top: 1px solid var(--news-border-color);
     .text-box {
       min-height: 75px;
     }
@@ -365,7 +382,7 @@ a {
   .top-section-container {
     padding-left: 0px;
     padding-top: 12px;
-    border-top: 1px solid var(--base-border-color);
+    border-top: 1px solid var(--news-border-color);
     border-bottom: none;
   }
 
