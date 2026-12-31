@@ -9,13 +9,14 @@ import { Link } from "react-router-dom";
 import { MenthasContext } from "./App";
 import logo from "../image/menthas-logo.svg";
 
-// ヘッダーの高さと、スクロール後に残る高さの差（app.cssと合わせる）
-const COMPACT_SCROLL_Y = 16;
-
 export const Header = () => {
-  const isCompact = useIsCompact();
+  const headerRef = useRef();
+  const isCompact = useIsCompact(headerRef);
   return (
-    <header className={isCompact ? "header is-compact" : "header"}>
+    <header
+      className={isCompact ? "header is-compact" : "header"}
+      ref={headerRef}
+    >
       <div className="header-container">
         <a className="logo" href="/">
           <img className="logo-img" src={logo} alt="Menthas" />
@@ -26,10 +27,16 @@ export const Header = () => {
   );
 };
 
-const useIsCompact = () => {
+// ヘッダーが上に張り付いたらtrueを返す
+const useIsCompact = (headerRef) => {
   const [isCompact, setIsCompact] = useState(false);
   useEffect(() => {
-    const update = () => setIsCompact(window.scrollY >= COMPACT_SCROLL_Y);
+    const update = () => {
+      // stickyのtop（負の値）の分だけスクロールすると張り付く。
+      // 値はapp.cssの高さの指定で決まる
+      const { top } = getComputedStyle(headerRef.current);
+      setIsCompact(window.scrollY >= -parseFloat(top));
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);

@@ -48,9 +48,9 @@ a {
   display: flex;
 }
 
-/* 左右の列の比率は5.4:4.6。中身の幅に引っ張られないようにmin-widthを0にする */
+/* 左右の列の比率は5.6:4.4。中身の幅に引っ張られないようにmin-widthを0にする */
 .top-left-container {
-  flex: 54 1 0;
+  flex: 56 1 0;
   min-width: 0;
 }
 
@@ -195,7 +195,7 @@ a {
 }
 
 .top-section-container-wrap {
-  flex: 46 1 0;
+  flex: 44 1 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
