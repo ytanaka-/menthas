@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="932" height="320" viewBox="0 0 932 320" role="img" aria-labelledby="title">
   <title id="title">Menthas</title>
   <g id="symbol" transform="translate(160 160)">
-    <g id="wings" fill="#374151">
+    <g id="wings" fill="#475161">
       <path id="wing" d="M15.22 36.80 L6.35 33.25 17.58 89.38 147.76 154.47
         A5 5 0 0 0 154.47 147.76 L89.38 17.58 33.25 6.35 36.80 15.22
         83.97 24.66 143.29 143.29 24.66 83.97 Z"/>
@@ -12,13 +12,13 @@
       <use xlink:href="#leaf-pair" transform="rotate(180)"/>
     </g>
   </g>
-  <g id="wordmark" transform="translate(324 102)" fill="#17181C">
+  <g id="wordmark" transform="translate(324 102)" fill="#17181C" stroke="#17181C" stroke-width="1" stroke-linejoin="round">
     <path id="M" d="M0 114 L9 5 Q9 0 14 0 H19 Q23 0 25 4
       L59 79 93 4 Q95 0 99 0 H104 Q109 0 109 5 L118 114
       Q118 120 112 120 H109 Q103 120 103 115 L96 31 67 94
       Q65 98 61 98 H57 Q53 98 51 94 L22 31 15 115
       Q15 120 9 120 H6 Q0 120 0 114 Z"/>
-    <path id="e" fill="none" stroke="#3FC08E" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"
+    <path id="e" fill="none" stroke="#3FC08E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"
       d="M163 81 Q197 67 192 38 Q168 39 151 59 Q138 75 139 92
       Q140 106 151 114 L190 107"/>
     <path id="n" d="M217 114 V38 Q217 32 223 32 H226 Q232 32 232 38 V46
