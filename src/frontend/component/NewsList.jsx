@@ -4,6 +4,9 @@ import { MenthasContext } from "./App";
 import { getChannelNews } from "../lib/api-client";
 import "../css/news-list.css";
 
+// APIが返す順の上位この件数をキュレートニュース、残りを新着ニュースとして扱う
+const CURATED_SIZE = 7;
+
 export const NewsList = ({ category, isActive }) => {
   const { state, dispatch } = useContext(MenthasContext);
   const { news } = state;
@@ -14,16 +17,12 @@ export const NewsList = ({ category, isActive }) => {
       sub: [],
       sections: [],
     },
-    pages: [],
+    latest: [],
   });
 
   useEffect(() => {
     if (news.has(category)) {
-      const { top, pages } = createTopAndListNews(news.get(category));
-      setContents({
-        top,
-        pages,
-      });
+      setContents(splitNews(news.get(category)));
       setLoading(false);
     } else if (isActive) {
       (async () => {
@@ -31,11 +30,7 @@ export const NewsList = ({ category, isActive }) => {
         const status = result.status;
         if (status === 200) {
           const data = await result.json();
-          const { top, pages } = createTopAndListNews(data.pages);
-          setContents({
-            top,
-            pages,
-          });
+          setContents(splitNews(data.pages));
           dispatch({
             type: "setNews",
             payload: {
@@ -118,16 +113,22 @@ export const NewsList = ({ category, isActive }) => {
               </>
             )}
           </div>
-          {contents.pages.map((page) => {
-            return (
-              <div className="list-container" key={page._id}>
-                <NewsLink page={page}>
-                  <Thumbnail page={page} onLoadError={listImageLoadError} />
-                  <MetaInfo page={page} />
-                </NewsLink>
-              </div>
-            );
-          })}
+          {contents.latest.length > 0 && (
+            <section className="latest-section">
+              <h2 className="section-title">新着ニュース</h2>
+              <ul className="latest-list">
+                {contents.latest.map((page) => {
+                  return (
+                    <LatestItem
+                      key={page._id}
+                      page={page}
+                      onLoadError={listImageLoadError}
+                    />
+                  );
+                })}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </>
@@ -146,6 +147,27 @@ const NewsLink = ({ page, children }) => {
         {children}
       </a>
     </div>
+  );
+};
+
+const LatestItem = ({ page, onLoadError }) => {
+  return (
+    <li>
+      <a className="latest-row" href={page.url} target="_blank" rel="noopener">
+        <time className="latest-time" dateTime={page.curated_at}>
+          {formatElapsed(page.curated_at)}
+        </time>
+        <img
+          className="latest-thumb"
+          src={page.thumbnail}
+          onError={onLoadError}
+          alt=""
+        />
+        <span className="latest-title">{page.title}</span>
+        <span className="latest-desc">{page.description}</span>
+        <span className="latest-source">{page.host_name}</span>
+      </a>
+    </li>
   );
 };
 
@@ -188,14 +210,20 @@ const MetaInfo = ({ page, isDescription = true }) => {
   );
 };
 
-function createTopAndListNews(pages) {
+function formatElapsed(date) {
+  const minutes = Math.max(dayjs().diff(date, "minute"), 0);
+  if (minutes < 60) {
+    return `${minutes}分前`;
+  }
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) {
+    return `${hours}時間前`;
+  }
+  return `${Math.floor(hours / 24)}日前`;
+}
+
+function splitNews(pages) {
   const now = dayjs();
-  const top = {
-    main: null,
-    sub: [],
-    sections: [],
-  };
-  const selections = [];
   pages.forEach((page, i) => {
     const curatedTime = dayjs(page.curated_at);
     const diff = now.diff(curatedTime, "hours");
@@ -216,34 +244,23 @@ function createTopAndListNews(pages) {
       }
     });
   });
-  // 上位7つをtop領域に割り当てるための処理
-  pages.some((page, i) => {
-    if (i >= 7) {
-      return true;
-    }
-    selections.push(i);
+  const curated = pages.slice(0, CURATED_SIZE);
+  // 新着ニュースは新しい順に並べる
+  const latest = pages
+    .slice(CURATED_SIZE)
+    .sort((a, b) => dayjs(b.curated_at).diff(a.curated_at));
+  // サムネイルが設定されていない場合はここで代替
+  curated.forEach((page) => {
+    page.thumbnail ||= "/images/no-image.png";
   });
-  selections.forEach((index, i) => {
-    // サムネイルが設定されていない場合はここで代替
-    if (!pages[index].thumbnail) {
-      pages[index].thumbnail = "/images/no-image.png";
-    }
-    if (i == 0) {
-      top.main = pages[index];
-    } else if (i < 3) {
-      top.sub.push(pages[index]);
-    } else {
-      top.sections.push(pages[index]);
-    }
+  latest.forEach((page) => {
+    page.thumbnail ||= "/images/no-image-big.png";
   });
-  const _pages = [];
-  pages.forEach((page, i) => {
-    if (!selections.includes(i)) {
-      if (!page.thumbnail) {
-        page.thumbnail = "/images/no-image-big.png";
-      }
-      _pages.push(page);
-    }
-  });
-  return { top, pages: _pages };
+  // キュレートニュースはグリッドの枠ごとに振り分ける
+  const top = {
+    main: curated[0] ?? null,
+    sub: curated.slice(1, 3),
+    sections: curated.slice(3),
+  };
+  return { top, latest };
 }
