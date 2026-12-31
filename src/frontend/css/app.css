@@ -1,8 +1,9 @@
 :root {
-  --base-border-color: #888;
   /* ヘッダー・本文・フッターの最大幅と、左右の余白。幅を変えるときはここだけ直す */
   --content-width: 1060px;
   --content-padding: 20px;
+  /* ヘッダー・ニュース一覧・フッターの仕切り線の色 */
+  --divider-color: #bbb;
 }
 
 * {
@@ -33,7 +34,7 @@ ul {
 }
 
 .header {
-  --header-height: 64px;
+  --header-height: 60px;
   --header-compact-height: 36px;
   width: 100%;
   position: sticky;
@@ -45,7 +46,8 @@ ul {
   background: rgba(255, 255, 255, 0.72);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid #bbb;
+  border-top: 2px solid #222;
+  border-bottom: 1px solid var(--divider-color);
 }
 
 .header-container {
@@ -246,9 +248,7 @@ ul {
   max-width: calc(var(--content-width) - var(--content-padding) * 2);
   margin: 0 auto;
   padding: 20px 0;
-  border-top: 1px solid #ccc;
   font-size: 12px;
-  color: var(--base-border-color);
   text-align: center;
 }
 

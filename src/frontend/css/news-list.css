@@ -3,7 +3,6 @@
   --list-width: min(100vw, var(--content-width));
   --top-main-image-height: calc(var(--list-width) * 0.2);
   --top-sub-image-height: calc(var(--list-width) * 0.114);
-  --news-border-color: #bbb;
 }
 
 a {
@@ -157,7 +156,7 @@ a {
   flex-direction: column;
   padding-right: var(--base-padding);
   padding-bottom: var(--base-padding);
-  border-bottom: 1px solid var(--news-border-color);
+  border-bottom: 1px solid var(--divider-color);
   .news-link-box {
     .thumbnail-box {
       margin-top: 2px;
@@ -231,13 +230,13 @@ a {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--news-border-color);
+  border-left: 1px solid var(--divider-color);
 }
 
 .top-section-container {
   flex: 1;
   padding: 10px 0 10px var(--base-padding);
-  border-bottom: 1px solid var(--news-border-color);
+  border-bottom: 1px solid var(--divider-color);
   &:first-child {
     padding-top: 0;
   }
@@ -291,7 +290,7 @@ a {
 }
 
 .latest-list {
-  border-bottom: 1px solid var(--news-border-color);
+  border-bottom: 1px solid var(--divider-color);
 }
 
 /* 時刻・サムネ・(タイトル/説明文)・配信元の順に並べる */
@@ -304,7 +303,7 @@ a {
   box-sizing: border-box;
   min-height: 70px;
   padding: 7px 6px;
-  border-top: 1px solid var(--news-border-color);
+  border-top: 1px solid var(--divider-color);
 }
 
 .latest-row:hover {
@@ -411,7 +410,7 @@ a {
   }
 
   .top-sub-container {
-    border-bottom: 1px solid var(--news-border-color);
+    border-bottom: 1px solid var(--divider-color);
   }
 
   .top-sub-container,
