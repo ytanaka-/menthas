@@ -4,9 +4,6 @@ import { MenthasContext } from "./App";
 import { getChannelNews } from "../lib/api-client";
 import "../css/news-list.css";
 
-// APIが返す順の上位この件数をキュレートニュース、残りを新着ニュースとして扱う
-const CURATED_SIZE = 7;
-
 export const NewsList = ({ category, isActive }) => {
   const { state, dispatch } = useContext(MenthasContext);
   const { news } = state;
@@ -22,7 +19,7 @@ export const NewsList = ({ category, isActive }) => {
 
   useEffect(() => {
     if (news.has(category)) {
-      setContents(splitNews(news.get(category)));
+      setContents(arrangeNews(news.get(category)));
       setLoading(false);
     } else if (isActive) {
       (async () => {
@@ -30,12 +27,12 @@ export const NewsList = ({ category, isActive }) => {
         const status = result.status;
         if (status === 200) {
           const data = await result.json();
-          setContents(splitNews(data.pages));
+          setContents(arrangeNews(data));
           dispatch({
             type: "setNews",
             payload: {
               channel: category,
-              pages: data.pages,
+              news: data,
             },
           });
         }
@@ -222,9 +219,10 @@ function formatElapsed(date) {
   return `${Math.floor(hours / 24)}日前`;
 }
 
-function splitNews(pages) {
+// APIの { curated, latest } を画面の枠に合わせて整える
+function arrangeNews({ curated, latest }) {
   const now = dayjs();
-  pages.forEach((page, i) => {
+  [...curated, ...latest].forEach((page) => {
     const curatedTime = dayjs(page.curated_at);
     const diff = now.diff(curatedTime, "hours");
     if (diff < 8) {
@@ -244,11 +242,6 @@ function splitNews(pages) {
       }
     });
   });
-  const curated = pages.slice(0, CURATED_SIZE);
-  // 新着ニュースは新しい順に並べる
-  const latest = pages
-    .slice(CURATED_SIZE)
-    .sort((a, b) => dayjs(b.curated_at).diff(a.curated_at));
   // サムネイルが設定されていない場合はここで代替
   curated.forEach((page) => {
     page.thumbnail ||= "/images/no-image.png";

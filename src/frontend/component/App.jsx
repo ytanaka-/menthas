@@ -173,7 +173,7 @@ function reduce(state, action) {
     case "setChannels":
       return { ...state, channels: action.payload.channels };
     case "setNews": {
-      state.news.set(action.payload.channel, action.payload.pages);
+      state.news.set(action.payload.channel, action.payload.news);
       return state;
     }
     case "setCurrentChannel":

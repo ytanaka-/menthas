@@ -10,10 +10,12 @@
   "curated_threshold": 3,
   "top_threshold": 3.5,
   "page_size": 30,
+  "curated_size": 7,
   "rss_size": 20,
   "top_selection_size": 50,
   "selection_size": 40,
   "mmr_rel_weight": 0.65,
+  "age_decay_exponent": 0.8,
   "contents_score_weight": 2,
   "similarity_score_weight": 1.4
 }
