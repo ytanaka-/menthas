@@ -1,0 +1,230 @@
+/*
+ * キュレートニュースのカード。
+ *   --lead: 左上の大きい1件  --half: その下に並ぶ2件  --side: 右の列
+ */
+.news-card__link {
+  display: block;
+}
+
+.news-card__link:hover {
+  opacity: 0.9;
+  transition: all 0.3s;
+}
+
+.news-card__thumbnail {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  /* 下の辺をわずかに斜めにする */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 99%);
+}
+
+.news-card__body {
+  width: 100%;
+}
+
+.news-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+  font-weight: bold;
+  color: var(--color-link);
+}
+
+.news-card__link:hover .news-card__title {
+  text-decoration: underline;
+  color: var(--color-link-hover);
+}
+
+/* 配信元の名前に続けて、カテゴリなどを小さなラベルで並べる */
+.news-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-left: 1px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.news-card__source {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.news-card__chip {
+  flex-shrink: 0;
+  padding: 0 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #4b5563;
+  background: #f0f2f4;
+}
+
+.news-card__chip--influential {
+  color: #a35c0c;
+  background: #fdf0dc;
+}
+
+.news-card__time {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: #80868f;
+}
+
+.news-card__time--new {
+  color: #c9302c;
+}
+
+.news-card__description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* --lead */
+.news-card--lead {
+  padding: 0 var(--news-gap) var(--news-gap) 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.news-card--lead .news-card__thumbnail {
+  height: calc(min(100vw, var(--content-width)) * 0.2);
+  margin-top: 2px;
+}
+
+.news-card--lead .news-card__title {
+  margin: 8px 0 4px;
+  font-size: 19px;
+}
+
+/* --half */
+.news-card--half {
+  width: 50%;
+  min-width: 0;
+  padding: var(--news-gap) var(--news-gap) 0 0;
+}
+
+.news-card--half .news-card__thumbnail {
+  height: calc(min(100vw, var(--content-width)) * 0.114);
+}
+
+.news-card--half .news-card__title {
+  margin: 6px 0 8px;
+  font-size: 15px;
+}
+
+.news-card--half .news-card__meta {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+/* --side */
+.news-card--side {
+  flex: 1;
+  padding: 10px 0 10px var(--news-gap);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.news-card--side:first-child {
+  padding-top: 0;
+}
+
+.news-card--side:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* 右の列には画像を出さない（スマホでは出す） */
+.news-card--side .news-card__thumbnail {
+  display: none;
+}
+
+.news-card--side .news-card__title {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.news-card--side .news-card__meta {
+  margin-bottom: 4px;
+}
+
+@media screen and (max-width: 480px) {
+  /* 1件目: 画像を大きく見せる。OGP画像の比率に合わせて切り抜きを減らす */
+  .news-card--lead {
+    padding: 0 0 12px;
+  }
+
+  .news-card--lead .news-card__thumbnail {
+    height: auto;
+    aspect-ratio: 1.91;
+    margin-top: 0;
+  }
+
+  .news-card--lead .news-card__title {
+    -webkit-line-clamp: 3;
+    font-size: 17px;
+  }
+
+  /* 2件目以降: 新着ニュースと同じく、左にサムネを置いた行にする。説明文は省く */
+  .news-card--half,
+  .news-card--side,
+  .news-card--side:first-child,
+  .news-card--side:last-child {
+    width: 100%;
+    padding: 7px 0;
+  }
+
+  .news-card--half {
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  :is(.news-card--half, .news-card--side) .news-card__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 70px;
+  }
+
+  :is(.news-card--half, .news-card--side) .news-card__thumbnail {
+    display: block;
+    flex: 0 0 60px;
+    width: 60px;
+    height: 40px;
+    clip-path: none;
+  }
+
+  :is(.news-card--half, .news-card--side) .news-card__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  :is(.news-card--half, .news-card--side) .news-card__title {
+    margin: 0 0 3px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  :is(.news-card--half, .news-card--side) .news-card__meta {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .news-card--side .news-card__description {
+    display: none;
+  }
+}

@@ -1,0 +1,117 @@
+.channel-nav {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  align-self: flex-end;
+}
+
+.channel-nav__list {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 100%;
+}
+
+.channel-nav__entry {
+  height: 100%;
+}
+
+.channel-nav__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 10px;
+  border: none;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.channel-nav__item:hover {
+  color: #184175;
+}
+
+.channel-nav__item--active {
+  border-bottom-color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* 「その他」のドロップダウン */
+.channel-nav__dropdown {
+  position: relative;
+  height: 100%;
+}
+
+.channel-nav__caret {
+  margin-left: 6px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  transform: translateY(2px);
+}
+
+.channel-nav__menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 180px;
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+  padding: 4px 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.channel-nav__item--menu {
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-left: 3px solid transparent;
+}
+
+.channel-nav__item--menu:hover {
+  background: var(--color-hover-bg);
+}
+
+.channel-nav__item--menu.channel-nav__item--active {
+  border-left-color: var(--color-accent);
+}
+
+/* 幅を測るための非表示のリスト */
+.channel-nav__measure {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.channel-nav__measure .channel-nav__list {
+  width: max-content;
+}
+
+/* 選択中の太字でもはみ出さないよう、太字の幅で測る */
+.channel-nav__measure .channel-nav__item {
+  font-weight: bold;
+}
+
+@media screen and (max-width: 640px) {
+  .channel-nav__list {
+    gap: 0;
+  }
+
+  .channel-nav__item {
+    padding: 0 8px;
+  }
+
+  .channel-nav__item--menu {
+    padding: 0 16px;
+  }
+}

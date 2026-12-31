@@ -1,0 +1,14 @@
+.footer {
+  width: 100%;
+  height: 60px;
+}
+
+/* 本文(最大幅から左右の余白を引いた幅)に揃える */
+.footer__inner {
+  width: calc(100% - var(--content-padding) * 2);
+  max-width: calc(var(--content-width) - var(--content-padding) * 2);
+  margin: 0 auto;
+  padding: 20px 0;
+  font-size: 12px;
+  text-align: center;
+}

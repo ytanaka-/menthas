@@ -1,0 +1,69 @@
+.header {
+  --header-height: 60px;
+  --header-compact-height: 36px;
+  width: 100%;
+  position: sticky;
+  /* 差分だけ画面外に出して、スクロール後は下の--header-compact-heightの分だけを残す。
+     要素の高さ自体は変えないので、本文はずれない */
+  top: calc(var(--header-compact-height) - var(--header-height));
+  z-index: 1000;
+  /* スクロール時に下のコンテンツがうっすら透ける、すりガラス風の背景 */
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 2px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--header-height);
+  box-sizing: border-box;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.header__logo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.header__logo-image {
+  width: auto;
+  height: 50px;
+}
+
+/* 張り付いた後はロゴを消して、ナビゲーションだけを低くして残す */
+.header--compact .header__logo {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.header--compact .channel-nav {
+  height: var(--header-compact-height);
+}
+
+/* 動きはユーザーが操作を始めてから付ける */
+.header--animated .header__logo {
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+
+.header--animated .channel-nav {
+  transition: height 0.2s;
+}
+
+@media screen and (max-width: 640px) {
+  .header__inner {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .header__logo-image {
+    height: 44px;
+  }
+}

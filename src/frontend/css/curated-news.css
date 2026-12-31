@@ -1,0 +1,39 @@
+/* キュレートニュースの列の組み方。カードの見た目はnews-card.css */
+.curated-news {
+  display: flex;
+}
+
+/* 左右の列の比率は5.6:4.4。中身の幅に引っ張られないようにmin-widthを0にする */
+.curated-news__primary {
+  flex: 56 1 0;
+  min-width: 0;
+}
+
+.curated-news__secondary {
+  flex: 44 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-divider);
+}
+
+.curated-news__pair {
+  display: flex;
+  box-sizing: border-box;
+  padding-right: 2px;
+}
+
+@media screen and (max-width: 480px) {
+  .curated-news,
+  .curated-news__pair {
+    display: block;
+  }
+
+  .curated-news__pair {
+    padding: 0;
+  }
+
+  .curated-news__secondary {
+    border-left: none;
+  }
+}

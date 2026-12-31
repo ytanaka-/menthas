@@ -12,6 +12,7 @@ import { NewsList } from "./NewsList";
 import { PrivacyPolicy } from "./PrivacyPolicy";
 import { Footer } from "./Footer";
 import { getChannelList } from "../lib/api-client";
+import "../css/swipe.css";
 
 export const MenthasContext = createContext();
 const kActivateNextNum = 0;
@@ -123,7 +124,7 @@ const SwipeWrapper = () => {
             i >= index - kActivateNextNum && i <= index + kActivateNextNum;
           return (
             <div
-              className="swipe-item"
+              className="swipe__item"
               data-name={channel.name}
               key={channel.name}
               ref={(el) => (itemsRef.current[i] = el)}
