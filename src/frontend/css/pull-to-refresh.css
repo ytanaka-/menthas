@@ -1,0 +1,54 @@
+/* ページの上に余白を開けて、その中に再読み込みのボタンを見せる */
+.pull-to-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-hover-bg);
+  transition: height 0.25s;
+}
+
+.pull-to-refresh--pulling {
+  transition: none;
+}
+
+.pull-to-refresh__button {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #80868f;
+}
+
+/* ボタンの下地。一番下まで引くと、選択されたように現れる */
+.pull-to-refresh__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #d9dde2;
+  scale: 0;
+  transition: scale 0.15s;
+}
+
+.pull-to-refresh--ready .pull-to-refresh__button {
+  color: var(--color-text);
+}
+
+.pull-to-refresh--ready .pull-to-refresh__button::before {
+  scale: 1;
+}
+
+.pull-to-refresh__icon {
+  position: relative;
+  width: 26px;
+  height: 26px;
+}
+
+.has-pull-to-refresh,
+.has-pull-to-refresh body {
+  overscroll-behavior-y: none;
+}

@@ -11,6 +11,7 @@ import { Header } from "./Header";
 import { NewsList } from "./NewsList";
 import { PrivacyPolicy } from "./PrivacyPolicy";
 import { Footer } from "./Footer";
+import { PullToRefresh } from "./PullToRefresh";
 import { getChannelList } from "../lib/api-client";
 import "../css/swipe.css";
 
@@ -43,6 +44,7 @@ export const App = () => {
     <MenthasContext.Provider value={{ state, dispatch }}>
       <BrowserRouter>
         <AppWrapper>
+          <PullToRefresh />
           <Header />
           <Routes>
             <Route path="privacy_policy" element={<PrivacyPolicy />} />

@@ -30,13 +30,17 @@
 }
 
 @media screen and (max-width: 480px) {
-  .curated-news,
-  .curated-news__pair {
+  .curated-news {
     display: block;
   }
 
   .curated-news__pair {
-    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-divider);
   }
 
   .curated-news__primary {
