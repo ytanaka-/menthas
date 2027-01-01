@@ -7,6 +7,7 @@ const PAGE_SIZE = config.page_size;
 const CURATED_SIZE = config.curated_size;
 const CURATED_THRESHOLD = config.curated_threshold;
 const TOP_CURATED_THRESHOLD = config.top_threshold;
+const CACHE_CONTROL = "public, max-age=300";
 
 // クライアントに返すフィールドだけに絞る
 const toResponsePage = (page) => {
@@ -35,6 +36,7 @@ const toResponsePage = (page) => {
 router.get("/channels", (req, res) => {
   Channel.findAll()
     .then((channels) => {
+      res.set("Cache-Control", CACHE_CONTROL);
       return res.json({
         channels: channels,
       });
@@ -70,6 +72,7 @@ router.get("/channels/:name", (req, res) => {
       );
     })
     .then(({ curated, latest }) => {
+      res.set("Cache-Control", CACHE_CONTROL);
       return res.json({
         curated: curated.map(toResponsePage),
         latest: latest.map(toResponsePage),
