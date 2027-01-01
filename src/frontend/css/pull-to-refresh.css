@@ -5,10 +5,11 @@
   justify-content: center;
   overflow: hidden;
   background: var(--color-hover-bg);
-  transition: height 0.25s;
+  transition: height 0.3s ease-out;
 }
 
-.pull-to-refresh--pulling {
+.pull-to-refresh--pulling,
+.pull-to-refresh--pulling .pull-to-refresh__button {
   transition: none;
 }
 
@@ -21,6 +22,7 @@
   width: 48px;
   height: 48px;
   color: #80868f;
+  transition: opacity 0.3s ease-out;
 }
 
 /* ボタンの下地。一番下まで引くと、選択されたように現れる */

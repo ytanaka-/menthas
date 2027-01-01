@@ -7,6 +7,8 @@ const RESISTANCE = 0.5;
 const MAX_DISTANCE = 70;
 // 縦と横のどちらの操作かを決めるまでの移動量
 const SLOP = 10;
+// 離した領域が閉じきってから再読み込みする。pull-to-refresh.cssの戻る時間に合わせる
+const CLOSE_DURATION = 300;
 // 標準の跳ね返りと二重に下がらないように、引っ張る間は止める
 const ROOT_CLASS = "has-pull-to-refresh";
 
@@ -22,6 +24,7 @@ export const PullToRefresh = () => {
     }
     let start = null;
     let pulled = 0;
+    let reloadTimer = null;
     const reset = () => {
       start = null;
       pulled = 0;
@@ -30,6 +33,7 @@ export const PullToRefresh = () => {
     const onTouchStart = (ev) => {
       // 「その他」のメニューの中は、メニュー自体のスクロールを優先する
       if (
+        reloadTimer !== null ||
         ev.touches.length !== 1 ||
         window.scrollY > 0 ||
         ev.target.closest(".channel-nav__menu")
@@ -63,10 +67,12 @@ export const PullToRefresh = () => {
     const onTouchEnd = () => {
       // オフラインで再読み込みするとエラー画面になるので、そのまま残す
       if (pulled >= MAX_DISTANCE && window.navigator.onLine) {
-        start = null;
         setIsReloading(true);
-        window.location.reload();
-        return;
+        // 開いたまま再読み込みすると、画面が切り替わる瞬間に領域が消えて見える
+        reloadTimer = setTimeout(
+          () => window.location.reload(),
+          CLOSE_DURATION,
+        );
       }
       reset();
     };
@@ -82,6 +88,7 @@ export const PullToRefresh = () => {
       window.addEventListener(name, listener, { passive: true }),
     );
     return () => {
+      clearTimeout(reloadTimer);
       document.documentElement.classList.remove(ROOT_CLASS);
       Object.entries(listeners).forEach(([name, listener]) =>
         window.removeEventListener(name, listener),
