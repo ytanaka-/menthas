@@ -1,0 +1,102 @@
+.header {
+  --header-height: 64px;
+  --header-compact-height: 40px;
+  --header-top-border: 2px;
+  width: 100%;
+  position: sticky;
+  /* 差分と上のボーダーを画面外に出して、スクロール後は下の
+     --header-compact-heightの分だけを残す。要素の高さ自体は変えないので、本文はずれない */
+  top: calc(
+    var(--header-compact-height) - var(--header-height) -
+      var(--header-top-border)
+  );
+  z-index: 1000;
+  /* スクロール時に下のコンテンツがうっすら透ける、すりガラス風の背景 */
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: var(--header-top-border) solid var(--color-accent);
+  /* 下線は張り付いた後だけ見せる。高さが変わらないよう、透明の線を置いておく */
+  border-bottom: 1px solid transparent;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  height: var(--header-height);
+  box-sizing: border-box;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+/* ナビゲーションの下の区切り線。ニュースの読み込みを待たずに、本文の幅で引く。
+   張り付いた後の画面幅の下線と同じ高さに置く */
+.header__inner::after {
+  content: "";
+  position: absolute;
+  right: var(--content-padding);
+  bottom: -1px;
+  left: var(--content-padding);
+  height: 1px;
+  background: var(--color-divider);
+}
+
+.header__logo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.header__logo-image {
+  width: auto;
+  height: 50px;
+}
+
+/* 張り付いた後はロゴを消して、ナビゲーションだけを低くして残す */
+.header--compact {
+  border-bottom-color: var(--color-divider);
+}
+
+.header--compact .header__logo {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.header--compact .channel-nav {
+  height: var(--header-compact-height);
+}
+
+/* 英字は行の中央より少し下に描かれるので、低い表示では持ち上げて中央に見せる */
+.header--compact .channel-nav__entry > .channel-nav__item {
+  padding-bottom: 1px;
+}
+
+/* 動きはユーザーが操作を始めてから付ける */
+.header--animated .header__logo {
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+
+.header--animated .channel-nav {
+  transition: height 0.2s;
+}
+
+@media screen and (max-width: 640px) {
+  .header__inner {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  /* 狭い画面では、区切り線を画面の端まで引く */
+  .header__inner::after {
+    right: 0;
+    left: 0;
+  }
+
+  .header__logo-image {
+    height: 44px;
+  }
+}

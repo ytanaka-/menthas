@@ -1,0 +1,143 @@
+.latest-news {
+  margin-top: 32px;
+}
+
+.latest-news__heading {
+  padding: 0 6px 10px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.latest-news__list {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+/* 時刻・サムネ・(タイトル/説明文)・(配信元/ラベル)の順に並べる */
+.latest-news__row {
+  display: grid;
+  grid-template-columns: 56px 60px minmax(0, 1fr) 180px;
+  align-items: center;
+  align-content: center;
+  gap: 6px 10px;
+  box-sizing: border-box;
+  min-height: 70px;
+  padding: 7px 6px;
+  border-top: 1px solid var(--color-divider);
+}
+
+.latest-news__row:hover {
+  background: var(--color-hover-bg);
+}
+
+.latest-news__time {
+  grid-row: span 2;
+  font-size: 11px;
+  color: #555;
+}
+
+.latest-news__thumbnail {
+  grid-row: span 2;
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+}
+
+.latest-news__title,
+.latest-news__description,
+.latest-news__source {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.latest-news__title {
+  grid-column: 3;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-link);
+}
+
+.latest-news__row:hover .latest-news__title {
+  text-decoration: underline;
+  color: var(--color-link-hover);
+}
+
+.latest-news__description {
+  grid-column: 3;
+  font-size: 12px;
+  color: #555;
+}
+
+/* 配信元を1行目にして、ラベルをその下に並べる */
+.latest-news__meta {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.latest-news__source {
+  flex-basis: 100%;
+  min-width: 0;
+  font-size: 11px;
+  color: #888;
+  text-align: right;
+}
+
+/* サムネの右に、タイトル(2行まで)と「何分前・配信元・ラベル」を置く */
+@media screen and (max-width: 480px) {
+  .latest-news {
+    margin-top: 20px;
+  }
+
+  .latest-news__heading {
+    padding: 0 0 8px;
+    font-size: 18px;
+  }
+
+  .latest-news__row {
+    grid-template-columns: 60px auto minmax(0, 1fr);
+    gap: 3px 10px;
+    padding: 7px 0;
+  }
+
+  .latest-news__thumbnail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .latest-news__title {
+    grid-column: 2 / -1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .latest-news__description {
+    display: none;
+  }
+
+  .latest-news__time {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* ラベルは配信元の横に置き、入りきらなければ折り返す */
+  .latest-news__meta {
+    grid-column: 3;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .latest-news__source {
+    flex-basis: auto;
+    max-width: 100%;
+  }
+}

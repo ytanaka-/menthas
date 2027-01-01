@@ -1,0 +1,49 @@
+.privacy-policy {
+  width: 650px;
+  height: 100%;
+  margin: 0 auto 25px;
+  font-size: 13px;
+}
+
+.privacy-policy__inner {
+  padding: 12px;
+}
+
+.privacy-policy__title {
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.privacy-policy__lead {
+  padding-left: 6px;
+}
+
+.privacy-policy__subtitle {
+  font-weight: bold;
+}
+
+.privacy-policy p {
+  padding-top: 12px;
+  padding-bottom: 4px;
+  font-size: 14px;
+}
+
+.privacy-policy ul {
+  list-style-type: disc;
+}
+
+.privacy-policy li {
+  margin-left: 20px;
+}
+
+.privacy-policy a {
+  word-break: break-all;
+}
+
+@media screen and (max-width: 650px) {
+  .privacy-policy {
+    width: 100%;
+  }
+}

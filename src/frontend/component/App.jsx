@@ -8,11 +8,11 @@ import {
 } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Header } from "./Header";
-import { Navigation } from "./Navigation";
 import { NewsList } from "./NewsList";
 import { PrivacyPolicy } from "./PrivacyPolicy";
 import { Footer } from "./Footer";
 import { getChannelList } from "../lib/api-client";
+import "../css/swipe.css";
 
 export const MenthasContext = createContext();
 const kActivateNextNum = 0;
@@ -44,7 +44,6 @@ export const App = () => {
       <BrowserRouter>
         <AppWrapper>
           <Header />
-          <Navigation />
           <Routes>
             <Route path="privacy_policy" element={<PrivacyPolicy />} />
             <Route path=":channel" element={<SwipeWrapper />} />
@@ -125,7 +124,7 @@ const SwipeWrapper = () => {
             i >= index - kActivateNextNum && i <= index + kActivateNextNum;
           return (
             <div
-              className="swipe-item"
+              className="swipe__item"
               data-name={channel.name}
               key={channel.name}
               ref={(el) => (itemsRef.current[i] = el)}
@@ -153,7 +152,7 @@ const AppWrapper = ({ children }) => {
         currentChannel: getChannelNameFromPath(location.pathname),
       },
     });
-  }, [location.pathname]);
+  }, [location.key]);
   const onContextMenu = (ev) => {
     if (isMaybeTouchDevice()) {
       // スマホ・タブレットの場合は長押しタップで右クリックメニューが出てしまうので無効化する
@@ -175,7 +174,7 @@ function reduce(state, action) {
     case "setChannels":
       return { ...state, channels: action.payload.channels };
     case "setNews": {
-      state.news.set(action.payload.channel, action.payload.pages);
+      state.news.set(action.payload.channel, action.payload.news);
       return state;
     }
     case "setCurrentChannel":

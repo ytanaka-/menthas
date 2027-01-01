@@ -1,0 +1,51 @@
+/*
+ * 全体の土台と、複数のブロックで使う値。
+ * クラス名はBEM（ブロック__要素--状態）で付け、1ブロックにつき1ファイルにして、
+ * そのブロックを描くコンポーネントから読み込む。
+ */
+:root {
+  /* レイアウト。幅を変えるときはここだけ直す */
+  --content-width: 1060px;
+  --content-padding: 20px;
+  /* ニュース一覧の上の余白と、キュレートニュースのカード間の余白 */
+  --news-gap: 26px;
+
+  --color-text: #17181c;
+  --color-accent: #222;
+  --color-divider: #bbb;
+  --color-link: #0f3875;
+  --color-link-hover: #145da0;
+  --color-hover-bg: #f4f5f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Japanese",
+    "ヒラギノ角ゴ ProN W3", Meiryo, sans-serif;
+}
+
+body {
+  background-color: #fff;
+  font-size: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+ul {
+  list-style-type: none;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+.app {
+  height: 100%;
+  width: 100%;
+}

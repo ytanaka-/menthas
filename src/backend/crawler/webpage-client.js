@@ -1,8 +1,8 @@
 const Encoding = require("encoding-japanese");
 const util = require("node:util");
 const fetch = require("node-fetch");
-const cheerio = require("cheerio");
 const validator = require("validator");
+const parseHtml = require("./html-meta");
 // 最大受信量を2MBに制限
 const maxDataSize = 1024 * 1024 * 2;
 
@@ -37,15 +37,15 @@ class WebPageClient {
       throw new Error("URL StatusCode is not 200.");
     }
     const text = await this.decode(res);
-    const $ = cheerio.load(text);
+    const html = parseHtml(text);
     // redirect後のurlを取得するためにres.urlを使う
     // 短縮URLやリダイレクトされていると同じエントリが重複して生成されてしまう
     let page = {
       url: res.url,
-      title: $("title").text(),
+      title: html.title(),
     };
     // canonical属性がある場合はそのURLを優先して二重登録を防ぐ
-    const canonial = $("link[rel='canonical']").attr("href");
+    const canonial = html.attr("link", ["rel", "canonical"], "href");
     if (canonial) {
       page.url = canonial;
     }
@@ -54,7 +54,7 @@ class WebPageClient {
     }
 
     // og:titleがある場合はそちらを優先
-    const ogTitle = $("meta[property='og:title']").attr("content");
+    const ogTitle = html.attr("meta", ["property", "og:title"], "content");
     if (typeof ogTitle !== "undefined" && ogTitle !== "") {
       page.title = ogTitle;
     }
@@ -62,24 +62,24 @@ class WebPageClient {
       throw new Error("Page title is empty.");
     }
 
-    page.thumbnail = $("meta[property='og:image']").attr("content");
+    page.thumbnail = html.attr("meta", ["property", "og:image"], "content");
     // urlが/hogeのようなlocalを前提にしたものの場合は削除
     if (/^\//.test(page.thumbnail)) {
       page.thumbnail = "";
     }
 
-    page.host_name = $("meta[property='og:site_name']").attr("content");
+    page.host_name = html.attr("meta", ["property", "og:site_name"], "content");
     if (typeof page.host_name === "undefined" || page.host_name === "") {
       page.host_name = _url.host;
     }
 
     const description =
-      $("meta[property='og:description']").attr("content") ||
-      $("meta[name='description']").attr("content");
+      html.attr("meta", ["property", "og:description"], "content") ||
+      html.attr("meta", ["name", "description"], "content");
     page.description = description;
 
     // AMP対応していれば対象URLを取得
-    page.amphtml = $("link[rel='amphtml']").attr("href");
+    page.amphtml = html.attr("link", ["rel", "amphtml"], "href");
 
     return page;
   }
