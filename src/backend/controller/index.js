@@ -6,10 +6,13 @@ const config = require("config");
 const CURATED_THRESHOLD = config.curated_threshold;
 const TOP_CURATED_THRESHOLD = config.top_threshold;
 const RSS_SIZE = config.rss_size;
+const RSS_CACHE_CONTROL = "public, max-age=300";
 const RSS = require("rss");
 const CF_BEACON = process.env.CF_BEACON || config.cf_beacon;
 
+// HTMLはバージョン付きのアセットURLを持つので、CDNやブラウザには毎回再検証させる
 router.get("/", (req, res) => {
+  res.set("Cache-Control", "no-cache");
   res.render("index", {
     cfBeacon: CF_BEACON,
     version: process.env.npm_package_version,
@@ -18,6 +21,7 @@ router.get("/", (req, res) => {
 
 router.get("/:channel", (req, res) => {
   const channelName = req.params.channel;
+  res.set("Cache-Control", "no-cache");
   res.render("index", {
     channel: channelName,
     cfBeacon: CF_BEACON,
@@ -91,6 +95,7 @@ router.get("/:channel/rss", (req, res) => {
       });
 
       res.set("Content-Type", "text/xml");
+      res.set("Cache-Control", RSS_CACHE_CONTROL);
       return res.send(feed.xml());
     })
     .catch((err) => {
