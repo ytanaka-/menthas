@@ -164,48 +164,69 @@
     font-size: 17px;
   }
 
-  /* 2件目以降: 新着ニュースと同じく、左にサムネを置いた行にする。説明文は省く */
-  .news-card--half,
+  .news-card__thumbnail {
+    border-radius: 6px;
+    clip-path: none;
+    /* 読み込み中も画像の枠が分かるようにする */
+    background: #f0f2f4;
+  }
+
+  /* 2・3件目: 画像を上にしたカードを2列に並べる */
+  .news-card--half {
+    width: auto;
+    padding: 0;
+  }
+
+  .news-card--half .news-card__thumbnail {
+    height: auto;
+    aspect-ratio: 1.91;
+  }
+
+  .news-card--half .news-card__title {
+    -webkit-line-clamp: 3;
+    margin: 6px 0 4px;
+    font-size: 14px;
+  }
+
+  /* 幅が狭いので、配信元・ラベル・時間は折り返す */
+  .news-card--half .news-card__meta {
+    flex-wrap: wrap;
+    margin: 0;
+  }
+
+  /* 4件目以降: サムネを右に置いて、左にサムネがある新着ニュースと見分ける */
   .news-card--side,
   .news-card--side:first-child,
   .news-card--side:last-child {
-    width: 100%;
-    padding: 7px 0;
+    padding: 14px 0;
   }
 
-  .news-card--half {
-    border-bottom: 1px solid var(--color-divider);
-  }
-
-  :is(.news-card--half, .news-card--side) .news-card__link {
+  .news-card--side .news-card__link {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 70px;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 12px;
   }
 
-  :is(.news-card--half, .news-card--side) .news-card__thumbnail {
+  .news-card--side .news-card__thumbnail {
     display: block;
-    flex: 0 0 60px;
-    width: 60px;
-    height: 40px;
-    clip-path: none;
+    flex: 0 0 104px;
+    width: 104px;
+    height: 70px;
   }
 
-  :is(.news-card--half, .news-card--side) .news-card__body {
+  .news-card--side .news-card__body {
     flex: 1;
     min-width: 0;
   }
 
-  :is(.news-card--half, .news-card--side) .news-card__title {
-    margin: 0 0 3px;
-    font-size: 14px;
-    font-weight: 600;
+  .news-card--side .news-card__title {
+    -webkit-line-clamp: 3;
+    margin: 0 0 6px;
+    font-size: 15px;
   }
 
-  :is(.news-card--half, .news-card--side) .news-card__meta {
-    flex-wrap: nowrap;
-    overflow: hidden;
+  .news-card--side .news-card__meta {
     margin: 0;
   }
 

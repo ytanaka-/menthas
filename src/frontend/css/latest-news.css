@@ -91,8 +91,11 @@
 
 /* サムネの右に、タイトル(2行まで)と「何分前・配信元・ラベル」を置く */
 @media screen and (max-width: 480px) {
+  /* キュレートニュースとの境目は、画面の端まで届く帯で示す */
   .latest-news {
-    margin-top: 20px;
+    margin: 0 -16px;
+    padding: 16px 16px 0;
+    border-top: 8px solid #eceef1;
   }
 
   .latest-news__heading {
